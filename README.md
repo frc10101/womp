@@ -4,7 +4,7 @@ To add `womp` to a robot project:
 1. In the `build.gradle` file, add this `repositories` section *after* the plugins section:
 ```groovy
 repositories {
-    maven { url = 'https://frc10101.github.io/womp/' }
+    maven { url "https://frc10101.github.io/womp/" }
 }
 ```
 2. In the `dependencies` section, add this `implementation` line:
