@@ -49,22 +49,18 @@ jobs:
       - name: Set publish variables
         env:
           VERSION: ${{ github.event_name == 'pull_request' && format('{0}-pr{1}.{2}', env.majorMinorPatch, github.event.number, github.run_number) || env.majorMinorPatch }}
-          CAN_PUBLISH: ${{ github.event_name == 'release' || github.event.pull_request.head.repo.full_name == github.repository }}
         run: |
           echo "VERSION=$VERSION" >> "$GITHUB_ENV"
-          echo "CAN_PUBLISH=$CAN_PUBLISH" >> "$GITHUB_ENV"
 
       - name: Build and test
         run: ./gradlew build -PreleaseVersion="$VERSION"
 
       - uses: actions/checkout@v7
-        if: env.CAN_PUBLISH == 'true'
         with:
           ref: gh-pages
           path: gh-pages
 
       - name: Publish
-        if: env.CAN_PUBLISH == 'true'
         run: |
           git -C gh-pages config user.name "github-actions[bot]"
           git -C gh-pages config user.email "41898282+github-actions[bot]@users.noreply.github.com"
