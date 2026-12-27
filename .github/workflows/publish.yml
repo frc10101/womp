@@ -11,9 +11,6 @@ permissions:
 jobs:
   publish:
     runs-on: ubuntu-24.04
-    env:
-      VERSION: ${{ github.event_name == 'pull_request' && format('{0}-pr{1}.{2}', env.majorMinorPatch, github.event.number, github.run_number) || env.majorMinorPatch }}
-      CAN_PUBLISH: ${{ github.event_name == 'release' || github.event.pull_request.head.repo.full_name == github.repository }}
 
     steps:
       - uses: actions/checkout@v7
@@ -46,6 +43,11 @@ jobs:
       - name: Determine Version
         id: version_step
         uses: gittools/actions/gitversion/execute@v4.7.0
+
+      - name: Set publish variables
+        env:
+          VERSION: ${{ github.event_name == 'pull_request' && format('{0}-pr{1}.{2}', env.majorMinorPatch, github.event.number, github.run_number) || env.majorMinorPatch }}
+          CAN_PUBLISH: ${{ github.event_name == 'release' || github.event.pull_request.head.repo.full_name == github.repository }}
 
       - name: Build and test
         run: ./gradlew build -PreleaseVersion="$VERSION"
