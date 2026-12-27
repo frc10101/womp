@@ -3,6 +3,7 @@ name: Publish
 on:
   release:
     types: [published]
+  pull_request:
 
 permissions:
   contents: write
@@ -10,9 +11,11 @@ permissions:
 jobs:
   publish:
     runs-on: ubuntu-24.04
+    env:
+      VERSION: ${{ github.event_name == 'pull_request' && format('{0}-pr{1}.{2}', env.majorMinorPatch, github.event.number, github.run_number) || env.majorMinorPatch }}
+      CAN_PUBLISH: ${{ github.event_name == 'release' || github.event.pull_request.head.repo.full_name == github.repository }}
 
     steps:
-# Checks-out your repository under $GITHUB_WORKSPACE, so your job can access it
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0
@@ -44,16 +47,28 @@ jobs:
         id: version_step
         uses: gittools/actions/gitversion/execute@v4.7.0
 
-      - name: Build and deploy
-        env:
-          VERSION: ${{ env.majorMinorPatch }}
-        run: ./gradlew build publish -PreleaseVersion="$VERSION" -PrepoDir="$GITHUB_WORKSPACE/gh-pages"
-      
-      - name: Push
-        working-directory: gh-pages
+      - name: Build and test
+        run: ./gradlew build -PreleaseVersion="$VERSION"
+
+      - uses: actions/checkout@v7
+        if: env.CAN_PUBLISH == 'true'
+        with:
+          ref: gh-pages
+          path: gh-pages
+
+      - name: Publish
+        if: env.CAN_PUBLISH == 'true'
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add .
-          git commit -m "Publish ${{ github.event.release.tag_name }}"
-          git push
+          git -C gh-pages config user.name "github-actions[bot]"
+          git -C gh-pages config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for attempt in 1 2 3 4 5; do
+            git -C gh-pages fetch origin gh-pages
+            git -C gh-pages reset --hard FETCH_HEAD
+            ./gradlew publish -PreleaseVersion="$VERSION" -PrepoDir="$GITHUB_WORKSPACE/gh-pages"
+            git -C gh-pages add .
+            git -C gh-pages commit -m "Publish $VERSION"
+            git -C gh-pages push origin HEAD:gh-pages && exit 0
+            sleep 5
+          done
+          exit 1
+          echo "Published $VERSION"
