@@ -1,0 +1,235 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "org.frc10101",
+    "module": "womp",
+    "version": "2027.0.3",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.4.1"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 25,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api"
+      },
+      "files": [
+        {
+          "name": "womp-2027.0.3.jar",
+          "url": "womp-2027.0.3.jar",
+          "size": 2117,
+          "sha512": "b541cb48ea274e24ac3f8a3f198541a01fd651c9870e0912164c5df24ce6384375102c2e7545b16328e0aae1c9596f2f414116b7008ccc78d30dcf4723179226",
+          "sha256": "af9aff5bed4b34ebaec2e5ec8d308d7d6e316ab6089f00a04b4fb71fe1ea2571",
+          "sha1": "6e4ce1a0c3bee9becfe432cd71d5020a8b3509da",
+          "md5": "027c128b852926cdb2d21a2e88088c06"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 25,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "org.wpilib.allwpilib",
+          "module": "allwpilib-java",
+          "version": {
+            "requires": "2027.1-1.0-beta"
+          }
+        },
+        {
+          "group": "org.wpilib.wpilibj",
+          "module": "wpilibj-java",
+          "version": {
+            "requires": "2027.1-1.0-beta"
+          }
+        },
+        {
+          "group": "org.wpilib.wpimath",
+          "module": "wpimath-java",
+          "version": {
+            "requires": "2027.1-1.0-beta"
+          }
+        },
+        {
+          "group": "org.wpilib.ntcore",
+          "module": "ntcore-java",
+          "version": {
+            "requires": "2027.1-1.0-beta"
+          }
+        },
+        {
+          "group": "org.wpilib.hal",
+          "module": "hal-java",
+          "version": {
+            "requires": "2027.1-1.0-beta"
+          }
+        },
+        {
+          "group": "org.wpilib.wpinet",
+          "module": "wpinet-java",
+          "version": {
+            "requires": "2027.1-1.0-beta"
+          }
+        },
+        {
+          "group": "org.wpilib.wpiutil",
+          "module": "wpiutil-java",
+          "version": {
+            "requires": "2027.1-1.0-beta"
+          }
+        },
+        {
+          "group": "org.wpilib.wpiunits",
+          "module": "wpiunits-java",
+          "version": {
+            "requires": "2027.1-1.0-beta"
+          }
+        },
+        {
+          "group": "org.wpilib.epilogue",
+          "module": "epilogue-runtime-java",
+          "version": {
+            "requires": "2027.1-1.0-beta"
+          }
+        },
+        {
+          "group": "org.wpilib.datalog",
+          "module": "datalog-java",
+          "version": {
+            "requires": "2027.1-1.0-beta"
+          }
+        },
+        {
+          "group": "org.wpilib.drivers",
+          "module": "drivers-java",
+          "version": {
+            "requires": "2027.1-1.0-beta"
+          }
+        },
+        {
+          "group": "org.wpilib.fields",
+          "module": "fields-java",
+          "version": {
+            "requires": "2027.1-1.0-beta"
+          }
+        },
+        {
+          "group": "org.wpilib.telemetry",
+          "module": "telemetry-java",
+          "version": {
+            "requires": "2027.1-1.0-beta"
+          }
+        },
+        {
+          "group": "org.wpilib.tunables",
+          "module": "tunables-java",
+          "version": {
+            "requires": "2027.1-1.0-beta"
+          }
+        },
+        {
+          "group": "org.wpilib",
+          "module": "annotations-java",
+          "version": {
+            "requires": "2027.1-1.0-beta"
+          }
+        },
+        {
+          "group": "io.avaje",
+          "module": "avaje-jsonb",
+          "version": {
+            "requires": "3.16"
+          }
+        },
+        {
+          "group": "org.ejml",
+          "module": "ejml-java9module",
+          "version": {
+            "requires": "0.46.0"
+          }
+        },
+        {
+          "group": "us.hebi.quickbuf",
+          "module": "quickbuf-runtime",
+          "version": {
+            "requires": "1.4"
+          }
+        },
+        {
+          "group": "com.revrobotics.frc",
+          "module": "REVLib-java",
+          "version": {
+            "requires": "2027.0.0-beta-1"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "womp-2027.0.3.jar",
+          "url": "womp-2027.0.3.jar",
+          "size": 2117,
+          "sha512": "b541cb48ea274e24ac3f8a3f198541a01fd651c9870e0912164c5df24ce6384375102c2e7545b16328e0aae1c9596f2f414116b7008ccc78d30dcf4723179226",
+          "sha256": "af9aff5bed4b34ebaec2e5ec8d308d7d6e316ab6089f00a04b4fb71fe1ea2571",
+          "sha1": "6e4ce1a0c3bee9becfe432cd71d5020a8b3509da",
+          "md5": "027c128b852926cdb2d21a2e88088c06"
+        }
+      ]
+    },
+    {
+      "name": "sourcesElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "womp-2027.0.3-sources.jar",
+          "url": "womp-2027.0.3-sources.jar",
+          "size": 1781,
+          "sha512": "e8c79f7f635376ec590fbce45f48ccda2fd4e5ba682b0c9a93784f2eeb16dbcc0ff7188465413ad1882988d1cf8651bb5ecdc7aaf4c13896665da232ebacad34",
+          "sha256": "1c57ea3f3f731d29aa60d9645c7bf1ec661c15ce5084a9bbd6dea5340d501ded",
+          "sha1": "0b47462c88302435f69f4b72467c9d3ef2212dc4",
+          "md5": "2d64dea8346105cf5c5163963d54523a"
+        }
+      ]
+    },
+    {
+      "name": "javadocElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "javadoc",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "womp-2027.0.3-javadoc.jar",
+          "url": "womp-2027.0.3-javadoc.jar",
+          "size": 4153835,
+          "sha512": "2f72b516be29bb779604535e6a803a65bbc73f2a4f72f8b1bca267073f02ac3e487d4b147b49079db3bc916004e345b8578e8336523c3b954ee1f3eb4996c10e",
+          "sha256": "5bcd46de297c74f6fe6c61267953115c26c5edc321e513f6072d1130c3cbb447",
+          "sha1": "35f0013d830278e382bfd50fce2c6c0795679ea2",
+          "md5": "b299d77970904342b0fd54ccd9b31a53"
+        }
+      ]
+    }
+  ]
+}
