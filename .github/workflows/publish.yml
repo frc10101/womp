@@ -12,6 +12,8 @@ jobs:
   publish:
     runs-on: ubuntu-24.04
 
+    container: wpilib/systemcore-cross-ubuntu:2027-24.04
+
     steps:
       - uses: actions/checkout@v7
         with:
