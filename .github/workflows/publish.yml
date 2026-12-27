@@ -48,6 +48,9 @@ jobs:
         env:
           VERSION: ${{ github.event_name == 'pull_request' && format('{0}-pr{1}.{2}', env.majorMinorPatch, github.event.number, github.run_number) || env.majorMinorPatch }}
           CAN_PUBLISH: ${{ github.event_name == 'release' || github.event.pull_request.head.repo.full_name == github.repository }}
+        run: |
+          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+          echo "CAN_PUBLISH=$CAN_PUBLISH" >> "$GITHUB_ENV"
 
       - name: Build and test
         run: ./gradlew build -PreleaseVersion="$VERSION"
