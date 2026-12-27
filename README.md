@@ -4,15 +4,15 @@ To add `womp` to a robot project:
 1. In the `build.gradle` file, add this `repositories` section *after* the plugins section:
 ```groovy
 repositories {
-    maven { url "https://jitpack.io" }
+    maven { url "https://frc10101.github.io/womp/" }
 }
 ```
 2. In the `dependencies` section, add this `implementation` line:
 ```groovy
-    implementation 'com.github.frc10101:womp:TAG'
+    implementation 'org.frc10101:womp:TAG'
 ```
 Where `TAG` is the version of the library to include in your project.
 
 Make sure the vendor dependency versions in your project match those in the version you're trying to use. For this version of the library, those are:
-- WPILib 2027 alpha 7
-- REVLib 2027.0.0-alpha-7
+- WPILib 2027.1-1.0-beta
+- REVLib TBD
