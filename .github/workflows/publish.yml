@@ -83,5 +83,6 @@ jobs:
       - name: Create GitHub release
         uses: softprops/action-gh-release@v3
         with:
+          target_commitish: ${{ github.event.pull_request.head.sha || github.sha }}
           tag_name: ${{ env.VERSION }}
           prerelease: ${{ github.event_name != 'push' }}
