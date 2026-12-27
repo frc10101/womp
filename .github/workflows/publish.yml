@@ -81,7 +81,6 @@ jobs:
           echo "Published $VERSION"
 
       - name: Create GitHub release
-        if: github.event_name == 'push'
         uses: softprops/action-gh-release@v3
         with:
           tag_name: ${{ env.VERSION }}
