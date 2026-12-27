@@ -2,7 +2,7 @@ plugins {
     id 'maven-publish'
     id "java"
     id "application"
-    id "org.wpilib.GradleRIO" version "2027.0.0-alpha-7"
+    id "org.wpilib.GradleRIO" version "2027.1-1.0-beta"
     id 'com.diffplug.spotless' version '8.10.1'
 }
 
@@ -17,11 +17,11 @@ if (project.hasProperty('projVersion')) {
     project.version = '0.0.0'
 }
 
-// Define my targets (RoboRIO) and artifacts (deployable files)
+// Define my targets (Systemcore) and artifacts (deployable files)
 // This is added by GradleRIO's backing project DeployUtils.
 deploy {
     targets {
-        systemcore(getTargetTypeClass('SystemCore')) {
+        systemcore(getTargetTypeClass('Systemcore')) {
             artifacts {
                 wpilibJava(getArtifactTypeClass('WPILibJavaArtifact')) {
                 }
@@ -32,7 +32,6 @@ deploy {
 
 def deployArtifact = deploy.targets.systemcore.artifacts.wpilibJava
 wpi.java.runSimWithDebugJni = false
-def includeDesktopSupport = true
 
 // Defining my dependencies. In this case, WPILib (+ friends), and vendor libraries.
 // Also defines JUnit 5.
